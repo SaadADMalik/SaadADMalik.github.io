@@ -1,72 +1,43 @@
-import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { person } from "../data/content";
+import { Arrow } from "./Arrow";
 
 export function Hero() {
-  const host = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const el = host.current;
-    if (!el) return;
-    let handle: { destroy: () => void } | undefined;
-    let cancelled = false;
-
-    import("../lib/heroCanvas")
-      .then(({ mountHeroCanvas }) => {
-        if (cancelled) return undefined;
-        return mountHeroCanvas(el, {
-          real: person.photo,
-          dotted: person.photoDotted,
-        });
-      })
-      .then((h) => {
-        if (!h) return;
-        if (cancelled) h.destroy();
-        else handle = h;
-      })
-      .catch(() => {
-        const img = document.createElement("img");
-        img.src = person.photo;
-        img.alt = person.name;
-        img.className = "hero-canvas";
-        img.style.objectFit = "cover";
-        el.appendChild(img);
-      });
-
-    return () => {
-      cancelled = true;
-      handle?.destroy();
-    };
-  }, []);
-
   return (
-    <section className="intro" id="hero">
-      <div className="intro__copy">
-        <p className="section-tag">Personal portfolio</p>
-        <h1>{person.name}</h1>
-        <p className="intro__kicker">
-          {person.city} · {person.years} building AI systems
-        </p>
-        <p className="lede intro__summary">{person.summary}</p>
-        <div className="intro__actions">
-          <Link className="cta cta--solid" to="/work">
-            See my work
-          </Link>
-          <a className="cta" href="#skills">
-            Skills
-          </a>
-          <a className="cta" href={person.resume} download={person.resumeFile}>
-            Resume
-          </a>
+    <section id="hero">
+      <div className="intro">
+        <div className="intro__copy">
+          <p className="role"><span/>AI Engineer &nbsp; / &nbsp; {person.years}</p>
+          <h1>Saad <em>W.</em></h1>
+          <p className="summary">I build AI agents that research stocks, test software, and help families plan their week.</p>
+          <div className="actions">
+            <Link className="cta" to="/#work">Explore work <Arrow angle={90}/></Link>
+            <a className="resume" href={person.resume} download="Saad-W-Resume.pdf">
+              Résumé <Arrow angle={45}/>
+            </a>
+          </div>
+        </div>
+        <div className="portrait">
+          <img
+            src={person.photo}
+            alt={"Portrait of " + person.name}
+            width="1254"
+            height="1254"
+            fetchPriority="high"
+          />
         </div>
       </div>
-      <div className="intro__portrait-wrap">
-        <div
-          className="intro__portrait"
-          ref={host}
-          role="img"
-          aria-label={person.name}
-        />
+      <div className="intro-bar">
+        <span className="local">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>
+          </svg>
+          {person.city}, {person.country}
+        </span>
+        <div className="social">
+          <a href={person.github} target="_blank" rel="noreferrer">GitHub <Arrow angle={-45}/></a>
+          <a href={person.linkedin} target="_blank" rel="noreferrer">LinkedIn <Arrow angle={-45}/></a>
+        </div>
       </div>
     </section>
   );

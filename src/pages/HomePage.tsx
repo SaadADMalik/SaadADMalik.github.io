@@ -1,23 +1,19 @@
 import { Link } from "react-router-dom";
 import { Hero } from "../components/Hero";
 import { Skills } from "../components/Skills";
-import { StackMarquee } from "../components/StackMarquee";
 import { WorkReel } from "../components/WorkReel";
-import { WorkTeaser } from "../components/WorkTeaser";
 import { experience } from "../data/content";
 
 export function HomePage() {
   return (
     <main id="main">
       <Hero />
-      <StackMarquee />
-      <Skills />
       <WorkReel />
-      <WorkTeaser />
+      <Skills />
       <section className="section" id="experience">
         <div className="section-inner">
           <p className="section-tag">Experience</p>
-          <h2>Where I&apos;ve been</h2>
+          <h2>Engineering roles</h2>
           <div className="exp">
             {experience.map((job) => (
               <article key={job.org + job.dates}>

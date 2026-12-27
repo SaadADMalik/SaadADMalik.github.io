@@ -6,6 +6,7 @@ import puppeteer from "puppeteer-core";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const CHROME = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+const FFMPEG = process.env.FFMPEG_PATH || "ffmpeg";
 const FPS = 15;
 const SECONDS = 18;
 
@@ -30,7 +31,7 @@ async function capture(name) {
     await page.screenshot({
       path: join(frames, `f${String(i).padStart(4, "0")}.jpg`),
       type: "jpeg",
-      quality: 86,
+      quality: 95,
     });
   }
   await browser.close();
@@ -40,7 +41,7 @@ async function capture(name) {
   const mp4 = join(outDir, `${name}-demo.mp4`);
   const poster = join(ROOT, "public/images/work", `${name}.webp`);
   const ff = spawnSync(
-    "ffmpeg",
+    FFMPEG,
     [
       "-y",
       "-framerate",
@@ -51,6 +52,7 @@ async function capture(name) {
       "libx264",
       "-pix_fmt",
       "yuv420p",
+      "-threads", "3",
       "-crf",
       "23",
       "-movflags",
@@ -60,9 +62,10 @@ async function capture(name) {
     { stdio: "inherit" },
   );
   if (ff.status !== 0) throw new Error(`ffmpeg failed for ${name}`);
-  spawnSync("ffmpeg", ["-y", "-ss", "12", "-i", mp4, "-frames:v", "1", poster], {
+  const preview = spawnSync(FFMPEG, ["-y", "-ss", "12", "-i", mp4, "-frames:v", "1", poster], {
     stdio: "inherit",
   });
+  if (preview.status !== 0) throw new Error("Demo poster export failed for "+name);
   console.log("wrote", mp4, poster);
 }
 

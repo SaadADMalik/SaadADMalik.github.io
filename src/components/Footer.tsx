@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { Email } from "./Email";
 import { person, projects } from "../data/content";
 
 export function Footer() {
@@ -11,13 +12,11 @@ export function Footer() {
           <p className="lede contact-line">
             {person.city} · {person.years}
             <br />
-            <a href={`mailto:${person.email}`}>{person.email}</a>
+            <span>{person.email}</span>
             <br />
             <a href={person.phoneHref}>{person.phone}</a>
           </p>
-          <a className="cta" href={`mailto:${person.email}`}>
-            Book a conversation →
-          </a>
+          <Email className="cta"/>
         </div>
         <div>
           <div className="col-title">Explore</div>
@@ -26,7 +25,7 @@ export function Footer() {
             <Link to="/work">Work</Link>
             <Link to={{ pathname: "/", hash: "#skills" }}>Skills</Link>
             <Link to="/about">About</Link>
-            <a href={person.resume} download={person.resumeFile}>
+            <a href={person.resume} download="Saad-W-Resume.pdf">
               Resume
             </a>
           </nav>

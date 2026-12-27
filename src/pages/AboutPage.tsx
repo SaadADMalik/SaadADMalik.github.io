@@ -47,8 +47,7 @@ export function AboutPage() {
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="section-inner">
-          <p className="section-tag">Certifications</p>
-          <h2>Paper I actually sat for.</h2>
+          <h2>Certifications</h2>
           <div className="certs">
             {certifications.map((c) => (
               <a className="cert" key={c.title} href={c.file} target="_blank" rel="noreferrer">

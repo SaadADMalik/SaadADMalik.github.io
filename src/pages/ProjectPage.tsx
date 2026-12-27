@@ -19,60 +19,87 @@ export function ProjectPage() {
     );
   }
 
+  const next = projects[(projects.indexOf(project) + 1) % projects.length];
+
   return (
     <main id="main">
       <header className="case-hero">
         <p className="section-tag">{project.eyebrow}</p>
         <h1>{project.title}</h1>
-        <p className="lede">{project.lede}</p>
-        <div className="stack-pills">
-          {project.stack.map((s) => (
-            <span key={s}>{s}</span>
-          ))}
+        <div className="case-summary">
+          <p className="lede">{project.lede}</p>
+          <aside>
+            <p className="section-tag">In practice</p>
+            <p>{project.focus}</p>
+            {project.evaluation && (
+              <a className="text-link" href={project.evaluation} target="_blank" rel="noreferrer">
+                Evaluation report ↗
+              </a>
+            )}
+          </aside>
         </div>
+        <nav className="case-links" aria-label="Case study">
+          <Link className="text-link" to="#walkthrough">Walkthrough ↓</Link>
+          <Link className="text-link" to="#engineering">Engineering decisions ↓</Link>
+          {project.live && (
+            <a className="text-link" href={project.live} target="_blank" rel="noreferrer">
+              Visit {project.title} ↗
+            </a>
+          )}
+          {project.github && (
+            <a className="text-link" href={project.github} target="_blank" rel="noreferrer">
+              View on GitHub ↗
+            </a>
+          )}
+        </nav>
       </header>
-      <div className="case-media plate">
-        <WorkMedia project={project} />
-      </div>
 
-      <section className="section">
-        <div className="section-inner prose">
-          {project.sections.map((block) => (
-            <article key={block.heading} style={{ marginBottom: 48 }}>
-              <h2>{block.heading}</h2>
-              <p>{block.body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="case-flow section" id="walkthrough">
         <div className="section-inner">
-          <p className="section-tag">How it lands</p>
-          <div className="steps">
-            {project.steps.map((step) => (
-              <div className="step" key={step.num}>
-                <div className="step__num">{step.num}</div>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
+          <p className="section-tag">Walkthrough</p>
+          <h2>{project.scenario}</h2>
+          <div className="case-example">
+            <figure>
+              <div className="case-media">
+                <WorkMedia project={project} />
               </div>
-            ))}
+              <figcaption className="case-label">Illustrative demo · Sample data</figcaption>
+            </figure>
+            <ol className="steps">
+              {project.steps.map((step) => (
+                <li key={step.title}>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
 
-      {project.notes ? (
-        <section className="section" style={{ paddingTop: 0 }}>
-          <div className="section-inner grid-2">
-            {project.notes.map((note) => (
-              <article className="card" key={note.title}>
-                <span className="card__meta">{note.title}</span>
-                <p>{note.body}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-      ) : null}
+      <section className="section section-inner case-engineering" id="engineering">
+        <h2>Engineering decisions</h2>
+        <ul className="stack-pills" aria-label="Technology stack">
+          {project.stack.map((tool) => (
+            <li key={tool}>{tool}</li>
+          ))}
+        </ul>
+        {project.sections.map((block) => (
+          <article key={block.heading}>
+            <h3>{block.heading}</h3>
+            <div>
+              {block.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <nav className="section-inner next-project" aria-label="Other projects">
+        <Link to="/work">← All projects</Link>
+        <Link to={next.href}>Next / {next.title} →</Link>
+      </nav>
     </main>
   );
 }

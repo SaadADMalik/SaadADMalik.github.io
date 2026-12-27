@@ -1,41 +1,22 @@
 import { Link } from "react-router-dom";
+import { Arrow } from "../components/Arrow";
 import { projects } from "../data/content";
-import { WorkMedia } from "../components/WorkMedia";
 
 export function WorkIndexPage() {
   return (
-    <main id="main">
-      <div className="page-hero">
-        <div>
-          <p className="section-tag">My work</p>
-          <h1>Four systems. Same discipline.</h1>
+    <main id="main" className="section">
+      <div className="section-inner">
+        <h1>All projects<span>.</span></h1>
+        <div className="archive">
+          {projects.map(project => (
+            <Link key={project.slug} to={project.href}>
+              <div className="stage"><img loading="lazy" decoding="async" src={project.plate} alt="" /></div>
+              <p className="section-tag">{project.eyebrow}</p>
+              <h2>{project.title} <Arrow angle={-45}/></h2>
+            </Link>
+          ))}
         </div>
-        <p className="lede">
-          Production code, fixed scope, operators who can own it. Rift and Peak QA
-          are the current work. The knowledge base and AutoInsight are the earlier
-          proof that this is a practice, not a one-off.
-        </p>
       </div>
-      <section className="section">
-        <div className="section-inner">
-          <div className="work-list">
-            {projects.map((p) => (
-              <Link key={p.slug} className="work-row" to={p.href}>
-                <span className="work-row__num">{p.num}</span>
-                <span className="work-row__name">{p.title}</span>
-                <span className="work-row__claim">{p.claim}</span>
-              </Link>
-            ))}
-          </div>
-          <div className="plates" style={{ marginTop: 48 }}>
-            {projects.map((p) => (
-              <Link key={p.slug} to={p.href} className="plate" aria-label={p.title}>
-                <WorkMedia project={p} />
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
     </main>
   );
 }

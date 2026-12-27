@@ -1,20 +1,17 @@
 export const person = {
-  name: "Saad Waleed",
-  short: "Saad Waleed",
-  years: "3+ years",
+  name: "Saad W.",
+  short: "Saad W.",
+  years: "4+ years",
+  photo: "/images/portrait-cutout.webp",
   city: "Lahore",
   country: "Pakistan",
-  photo: "/images/saad.webp",
-  photoDotted: "/images/saad-dotted.webp",
   email: "saadadmalik04@gmail.com",
   phone: "+92 306 4009748",
   phoneHref: "tel:+923064009748",
   github: "https://github.com/SaadADMalik",
   linkedin: "https://www.linkedin.com/in/saadwaleedmalik",
   resume: "/resume/Saad_Waleed_Resume.pdf",
-  resumeFile: "Saad_Waleed_Resume.pdf",
-  summary:
-    "I build AI-powered software across LLM applications, retrieval pipelines, backend APIs, analytics dashboards, and ML-driven decision tools. Recent proof points include Rift AI (WhatsApp chief of staff for SMBs) and Peak QA (agentic QA platform). Strong focus on turning business workflows and unstructured data into usable products: Python, FastAPI, Flask, Streamlit, Docker, and cloud-oriented deployment.",
+  summary: "I build AI agents and the APIs behind them. In Lahore, I’ve worked on everything from voice tools for mechanics to software that catches bugs in a browser. I like building around tools people already use, especially WhatsApp.",
 };
 
 export const skillGroups = [
@@ -66,23 +63,150 @@ export type Project = {
   href: string;
   live?: string;
   github?: string;
+  evaluation?: string;
   stack: string[];
-  sections: {
-    heading: string;
-    body: string;
-  }[];
-  steps: { num: string; title: string; body: string }[];
-  notes?: { title: string; body: string }[];
+  focus: string;
+  scenario: string;
+  steps: { title: string; body: string }[];
+  sections: { heading: string; paragraphs: string[] }[];
 };
 
 export const projects: Project[] = [
   {
-    slug: "rift",
+    slug: "psx-desk",
     num: "01",
+    eyebrow: "Multi-agent market research",
+    title: "PSX Desk",
+    claim: "AI agents research a stock, argue both sides and check the numbers before you decide on a simulated trade.",
+    lede: "I built PSX Desk, a production-grade multi-agent research system for the Pakistan Stock Exchange. After the market closes, specialist AI agents review your watchlist. Two agents make opposing cases for each stock, and a separate check removes unsupported figures before you see the brief.",
+    plate: "/images/work/psx-desk.webp",
+    demo: "/videos/psx-desk-demo.mp4",
+    href: "/work/psx-desk",
+    stack: [
+      "Python",
+      "LangGraph",
+      "PostgreSQL",
+      "Next.js",
+      "TypeScript"
+    ],
+    focus: "You can trace a number to its source, challenge the argument in chat and compare a simulated portfolio with the KSE-100 index.",
+    scenario: "Would you buy after a price jump?",
+    steps: [
+      {
+        title: "Spot the move",
+        body: "A stock on your watchlist closes higher. Open the day’s brief to see what changed in its price, valuation and company announcements.",
+      },
+      {
+        title: "Read both cases",
+        body: "One analyst sees stronger earnings. Another sees pressure on margins. Read their reasoning side by side and follow the figures back to the evidence.",
+      },
+      {
+        title: "Challenge the brief",
+        body: "Ask the advisor where the earnings figure came from. Check the company disclosure and decide whether the argument still holds.",
+      },
+      {
+        title: "Test the decision",
+        body: "Approve or decline the proposed order. If you approve, the simulator deducts fees and shows how your account performs against the index.",
+      },
+    ],
+    sections: [
+      {
+        heading: "Why split the research across agents?",
+        paragraphs: [
+          "A price increase is an observation. Whether the stock is now expensive is a judgment. I used LangGraph to give those jobs to different agents. After the close, agents examine price action, valuation and company disclosures for the symbols on the watchlist. Each analyst can refer back to the evidence behind a finding.",
+          "Two more agents take opposing positions on that research. The final brief preserves the strongest objections alongside the conclusion. An investor can see exactly where the arguments diverge, even when both agents agree on the figures.",
+        ],
+      },
+      {
+        heading: "What happens to an unsupported number?",
+        paragraphs: [
+          "Suppose a company reports higher earnings and an analyst writes that earnings rose 18%. The direction could be right while the percentage is wrong. A separate verification step looks up each figure in the draft using the underlying references. It removes claims it cannot substantiate before the brief reaches the reader.",
+          "This gives the system two distinct checks. The opposing arguments test the interpretation. The evidence check tests the numbers. Both analysts could repeat the same incorrect percentage, so agreement alone would be a weak test.",
+        ],
+      },
+      {
+        heading: "How can a reader challenge the result?",
+        paragraphs: [
+          "The Next.js interface puts the brief and advisor conversation in the same research flow. A reader can narrow a broad question about a stock to a specific disclosure, then check the answer against exchange, regulator or company material.",
+          "For example, a reader might ask whether a rise in profit came from recurring operations or a one-off gain. That question changes how much weight to put on the earnings argument, even if the original percentage is accurate.",
+        ],
+      },
+      {
+        heading: "Where does the agent’s authority end?",
+        paragraphs: [
+          "A proposed order waits for the user’s decision. Only an approved proposal can reach the simulator. The demo account starts with Rs 1,000,000.",
+          "The ledger records the proposal, the user’s decision and any simulated fill. Keeping those events separate lets a reader distinguish what the system suggested from what they actually chose. Fees and the KSE-100 comparison give the result context when the entire market rises.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "otie",
+    num: "02",
+    eyebrow: "Family scheduling",
+    title: "Otie",
+    claim: "When a school pickup clashes with a meeting, Otie finds someone who can help.",
+    lede: "Otie coordinates family plans through private WhatsApp chats. When a meeting overlaps with school pickup, it asks another family member to help and waits for a reply before changing who is responsible.",
+    plate: "/images/work/otie.webp",
+    demo: "/videos/otie-demo.mp4",
+    href: "/work/otie",
+    live: "https://heyotie.com/",
+    stack: [
+      "WhatsApp",
+      "AI agents",
+      "Calendar"
+    ],
+    focus: "A family can agree on who will collect a child without sharing the contents of anyone’s private calendar.",
+    scenario: "Who’s doing the pickup on Thursday?",
+    steps: [
+      {
+        title: "Add the pickup",
+        body: "One parent is due to collect a child at 5:30. A new client call overlaps with the trip.",
+      },
+      {
+        title: "Check availability",
+        body: "Otie compares the pickup with the schedules family members have chosen to share.",
+      },
+      {
+        title: "Ask for a hand",
+        body: "Another adult gets a private WhatsApp request. They can accept the pickup in that same chat.",
+      },
+      {
+        title: "Close the loop",
+        body: "Once they agree, Otie updates the family plan and tells the people involved who is coming.",
+      },
+    ],
+    sections: [
+      {
+        heading: "What belongs on the shared schedule?",
+        paragraphs: [
+          "A family needs a common answer to “Who’s collecting me?” The details of a parent’s client call can stay private. Otie separates the shared commitment from the conversation that prompted the change.",
+          "Each person talks to Otie in an individual WhatsApp thread. The assistant uses the calendar information each person allows it to see. The person taking the pickup needs a time and place. The child needs to know who is coming. Those are different messages about the same event.",
+        ],
+      },
+      {
+        heading: "Why ask someone who looks free?",
+        paragraphs: [
+          "A gap in a calendar says very little about whether someone can get across town in time. Otie treats that gap as a reason to ask. The handoff depends on an explicit reply from the person being asked.",
+          "That distinction matters while the request is pending. A parent who sees a proposed replacement still needs to know whether anyone has accepted responsibility. The confirmation is the point at which the revised plan can be communicated.",
+        ],
+      },
+      {
+        heading: "What changes when a class moves?",
+        paragraphs: [
+          "Consider a tuition class that moves from Wednesday to Friday. Otie needs to consider the student’s new slot and any pickup that depends on it. A single broadcast to the whole family would leave each person to work out which part concerns them.",
+          "Otie sends the student the revised class details and coordinates the ride with the relevant adult. The same principle applies to booking an appointment. Finding an available time produces a suggestion. Booking it requires approval.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "rift",
+    num: "03",
     eyebrow: "AI operations",
     title: "Rift AI",
-    claim: "A chief of operational staff that lives in WhatsApp.",
-    lede: "SMB and SME CEOs should not juggle five apps to run the week. They text one number. Rift triages mail, books the meeting, and pulls the number they were about to hunt for.",
+    claim: "Send a WhatsApp message to triage email, schedule a meeting or check a number.",
+    lede: "Rift AI gives small-business owners one WhatsApp number for email, calendars and operational questions. An owner can pick an urgent thread, draft a reply and approve a meeting while the company’s accounts stay in its own workspace.",
     plate: "/images/work/rift.webp",
     demo: "/videos/rift-demo.mp4",
     href: "/work/rift",
@@ -95,60 +219,121 @@ export const projects: Project[] = [
       "Calendar",
       "Node.js",
     ],
-    sections: [
-      {
-        heading: "The job is the calendar, not the chat.",
-        body: "Owners already live in WhatsApp. Rift meets them there as chief of operational staff: read the inbox, propose the invite, draft the reply, pull store or sheet numbers, then wait for a yes before anything irreversible goes out.",
-      },
-      {
-        heading: "One number. Isolated brains.",
-        body: "Every tenant messages the same shared WhatsApp number. A router on that number identifies who is writing and sends the turn to that tenant's own OpenClaw instance, running in its own Docker container. Workspaces, vaults, and tool connections never sit in the same process.",
-      },
-      {
-        heading: "Confirm, then act.",
-        body: "Sending mail or creating a meeting is a two-step: Rift proposes on WhatsApp, the owner confirms, then the tool fires. A chief of staff that can send does not send on a guess.",
-      },
-    ],
+    focus: "Several companies can use the same WhatsApp number. Each has its own agent, credentials, files and connected tools.",
+    scenario: "Can you reschedule that client call?",
     steps: [
       {
-        num: "01",
-        title: "They text the shared number",
-        body: "No new app. No QR for the customer. The owner messages the same business number they already saved.",
+        title: "Find the thread",
+        body: "An owner asks Rift to check a client’s email and find a meeting time later in the week.",
       },
       {
-        num: "02",
-        title: "The router finds their brain",
-        body: "The gateway maps the inbound phone to a tenant and wakes that tenant's OpenClaw container. Idle ones stay stopped.",
+        title: "Open the workspace",
+        body: "Rift identifies the sender and starts the company’s agent if it has gone idle.",
       },
       {
-        num: "03",
-        title: "Tools run in their workspace",
-        body: "Each company brings its own model subscription and connects Gmail, Calendar, and the rest through per-tenant MCP. Credentials never live in the shared router.",
+        title: "Review the proposal",
+        body: "The agent reads the email, checks the calendar and returns a proposed invitation in WhatsApp.",
       },
       {
-        num: "04",
-        title: "Side effects wait for a yes",
-        body: "Drafts come back on WhatsApp. The owner confirms. Only then does the send or the invite go out.",
+        title: "Give approval",
+        body: "The owner checks the recipient and time. Only after confirmation does Rift create the invitation.",
       },
     ],
-    notes: [
+    sections: [
       {
-        title: "Who it's for",
-        body: "SMB and SME CEOs who are the operations layer themselves. The product is fewer tabs, not another dashboard.",
+        heading: "What can the shared number access?",
+        paragraphs: [
+          "I built a Node.js gateway that maps an incoming phone number to a company. Its job is to route the message to the right OpenClaw instance. Gmail credentials and calendar connections stay in that company’s workspace.",
+          "Each company has a dedicated Docker container, a workspace directory and a list of permitted senders. This keeps two companies’ conversations in separate processes even when they arrive at the same WhatsApp number seconds apart.",
+        ],
       },
       {
-        title: "Isolation",
-        body: "Filesystem tenant model: one directory, one container, one allow-list. Compute stops after idle; memory stays on disk.",
+        heading: "What stays running between messages?",
+        paragraphs: [
+          "An owner might send five requests before breakfast and go quiet for the rest of the day. Keeping a full agent running for every idle company would tie up compute between requests.",
+          "The router starts the relevant container on demand. When the agent goes idle, its process stops and its workspace persists on disk. The tradeoff is a startup delay on the next message in exchange for releasing idle compute.",
+        ],
+      },
+      {
+        heading: "Who can act on an email?",
+        paragraphs: [
+          "Each business connects its own model subscription and tools. The Model Context Protocol (MCP) gives the agent a way to call Gmail, Calendar and other integrations within that workspace.",
+          "Reading an email and sending a reply have different consequences. Rift can retrieve a thread and prepare a draft immediately. The owner gets a chance to catch a wrong recipient or time before a separate tool call sends the message or creates a meeting.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "ib-extractor",
+    num: "04",
+    eyebrow: "Document intelligence",
+    title: "IB Extractor",
+    claim: "One voice note can start two property records, each with its own review.",
+    lede: "One Inbox, the review app behind IB Extractor, turns voice notes, photos and messages in English, Urdu and Roman Urdu into drafts for six property departments. Staff can check the original words behind each field and file one request while another waits for details.",
+    plate: "/images/work/ib-extractor.webp",
+    demo: "/videos/ib-extractor-demo.mp4",
+    href: "/work/ib-extractor",
+    github: "https://github.com/SaadADMalik/IB-Extractor",
+    evaluation: "https://github.com/SaadADMalik/IB-Extractor/blob/main/eval/reports/current.md",
+    stack: [
+      "TypeScript",
+      "Next.js",
+      "NestJS",
+      "PostgreSQL",
+      "Gemini",
+      "Zod"
+    ],
+    focus: "On the 101-case main evaluation, 94 cases reached the expected departments after retries. 82 passed the full record checks.",
+    scenario: "One message, two open requests",
+    steps: [
+      {
+        title: "Read the message",
+        body: "A resident reports a broken streetlight and disputes a late fee in the same voice note.",
+      },
+      {
+        title: "Split the work",
+        body: "Customer Service gets a repair draft. Finance gets a dispute. Each shows the words that support it.",
+      },
+      {
+        title: "File the repair",
+        body: "The reviewer checks the location and files the complaint. Finance still needs a payment reference.",
+      },
+      {
+        title: "Follow up",
+        body: "The resident sends the reference. Finance can now check the revised draft without reopening the repair.",
+      },
+    ],
+    sections: [
+      {
+        heading: "How much should the model decide?",
+        paragraphs: [
+          "Gemini proposes record types and extracts fields with supporting quotes. The NestJS service maps those types to departments, checks the evidence and verifies details such as plot and payment references. A department can only review the work it has permission to see.",
+          "A request with an unclear destination goes to general review. A reviewer can choose a department and record type, then run the checks again. Filing stays blocked until the request has a destination. A known destination with missing information triggers a follow-up with the sender.",
+        ],
+      },
+      {
+        heading: "What if two reviewers file at once?",
+        paragraphs: [
+          "A disabled button only protects one browser. A slow response can lead to a retry, and two people can have different versions of the same draft open. Version checks keep an older review from overwriting a newer edit.",
+          "PostgreSQL enforces unique filing identifiers, one booking per plot and unique payment references. Those constraints protect the register even when requests arrive together. Filing a refund request records the request. It gives the model no authority to move money.",
+        ],
+      },
+      {
+        heading: "What did the evaluation catch?",
+        paragraphs: [
+          "The main suite measured 101 cases against expected results defined before the run. On the first attempt, 84 matched the expected departments and task counts. Only 73 passed the full checks. With retries, those counts rose to 94 and 82 respectively.",
+          "That leaves 12 cases where routing succeeded but the full checks still failed after retries. The stricter test also checks details such as record types, field values, evidence, holds and follow-up questions. A team looking only at routing accuracy would miss those errors.",
+        ],
       },
     ],
   },
   {
     slug: "peak-qa",
-    num: "02",
+    num: "05",
     eyebrow: "QA engineering",
     title: "Peak QA",
-    claim: "The boring bugs, found before a human walks the board.",
-    lede: "Peak QA is an external agentic QA system. Give it a URL. It crawls, splits the site into modules, and returns screenshot-backed bug reports, so QA engineers spend their time on flows, judgment, and the cases that actually need a person.",
+    claim: "Give an AI tester a URL and get a bug report with screenshots and steps to reproduce it.",
+    lede: "Peak QA uses AI agents to test a website in a browser and report defects with screenshots and steps to reproduce them. QA teams can watch the run, review the evidence and send verified issues to Slack or Linear.",
     plate: "/images/work/peak.webp",
     demo: "/videos/peak-demo.mp4",
     href: "/work/peak-qa",
@@ -160,140 +345,157 @@ export const projects: Project[] = [
       "Next.js",
       "Docker",
     ],
-    sections: [
-      {
-        heading: "Normal bugs are a machine's job.",
-        body: "Broken links, dead buttons, form failures, visual misses, login walls that don't open: the defects a pass over a large marketing or product site always turns up. Peak QA files those with screenshot and DOM evidence so a QA engineer is not burning a day on the obvious.",
-      },
-      {
-        heading: "Actor, then critic.",
-        body: "One agent plans the next UI action from page context and history. A separate validation step reviews each candidate against evidence before anything is filed. Engineering gets fewer false positives and clearer repro steps.",
-      },
-      {
-        heading: "Built like a product, not a script.",
-        body: "It runs as an external system teams can operate: org-scoped runs, job leases and heartbeat reclaim, live browser feed, a timeline while the agent works, and publishable summaries. Long crawls resume instead of starting over.",
-      },
-    ],
+    focus: "A tester can see what the agent clicked, what the page showed and why a suspected defect made it into the report.",
+    scenario: "A visitor can’t submit an enquiry",
     steps: [
       {
-        num: "01",
-        title: "Submit a URL",
-        body: "The run is queued for an org. Quotas and credentials stay scoped to that team.",
+        title: "Start a run",
+        body: "A team submits its site. Peak QA maps the public pages and groups related ones, including the contact form.",
       },
       {
-        num: "02",
-        title: "Crawl, then split",
-        body: "A BFS pass maps the public surface and groups it into modules (contact, pricing, blog, login), the way a QA board already would.",
+        title: "Try the form",
+        body: "A browser worker fills in the fields and clicks submit. It captures what the browser displays after the click.",
       },
       {
-        num: "03",
-        title: "Modules run in parallel",
-        body: "Workers claim modules under step, time, and cost caps. Stale work is reclaimed. Risky actions wait for an owner.",
+        title: "Check the finding",
+        body: "A separate validation step examines the screenshot and page structure for a missed field or a genuine failure.",
       },
       {
-        num: "04",
-        title: "QA gets a file, not a novel",
-        body: "Verified findings with screenshots land in the console. People spend the remaining time on flows, edge cases, and the product sense the agent should not fake.",
+        title: "Hand it to engineering",
+        body: "A verified issue includes the page, actions and evidence so an engineer can repeat the failure.",
       },
     ],
-    notes: [
+    sections: [
       {
-        title: "Where it runs",
-        body: "External system: FastAPI backend, worker graph, Next.js console. The dashboard talks only to the API.",
+        heading: "How do you divide up a whole site?",
+        paragraphs: [
+          "I built Peak QA as a service that runs outside the application under test. A breadth-first crawl discovers linked pages and groups them into modules such as pricing, contact and sign-in. This gives workers a defined area to explore and lets the team follow progress by feature.",
+          "The Next.js console talks to a FastAPI backend. The API queues runs by organization and scopes credentials and quotas to that team. A live browser feed and timeline let a tester inspect an ongoing run before the final report arrives.",
+        ],
       },
       {
-        title: "What it does not replace",
-        body: "Exploratory judgment, messy user journeys, and the bugs that only show up when someone cares. That's the point.",
+        heading: "When is a failed action a bug?",
+        paragraphs: [
+          "A form that stays on screen could be broken, or the agent might have skipped a required field. A LangGraph agent uses page context and its action history to choose the next Playwright interaction. It can flag a possible defect as it goes.",
+          "A separate validator checks the candidate against the screenshot and the browser’s underlying page structure. That separation gives the reviewer evidence for the observed behavior and a sequence of actions to repeat. A product owner still decides whether an unusual flow makes sense for a customer.",
+        ],
+      },
+      {
+        heading: "What if a worker disappears?",
+        paragraphs: [
+          "Parallel workers claim modules for a limited time and send regular signals while they run. If a worker stops reporting, its claim expires and another worker can pick up the unfinished module. Completed modules keep their results.",
+          "Step, time and cost limits bound each worker’s exploration. An action that could change important data waits for a person to approve it. These controls let a team run a large crawl without giving each agent an unlimited budget or unrestricted authority.",
+        ],
       },
     ],
   },
   {
     slug: "casino-rag",
-    num: "03",
+    num: "06",
     eyebrow: "Retrieval",
     title: "Casino Knowledge Base",
-    claim: "Natural language over a private, growing archive.",
-    lede: "An internal RAG system for a casino operator: HR, finance, and operations in one staff-facing knowledge base, with role-based access, so people ask in English instead of hunting a share drive.",
+    claim: "Ask a question in plain English and follow the answer back to the source document.",
+    lede: "Casino staff can ask policy questions in plain English and check the source behind an answer. The search system follows each person’s department permissions across HR, finance and operations as the document collection grows.",
     plate: "/images/work/casino.webp",
+    demo: "/videos/casino-demo.mp4",
     href: "/work/casino-rag",
     stack: ["RAG", "BM25", "Embeddings", "AWS EC2", "Python", "RBAC"],
-    sections: [
-      {
-        heading: "The archive was the product.",
-        body: "Departments were sitting on a continuously growing corpus (gigabytes, then more) that staff could not query without knowing which folder to open. The system turned that into a living knowledge base with roles, so finance does not see HR, and operations gets answers that cite the right document.",
-      },
-      {
-        heading: "Privacy by architecture.",
-        body: "A hybrid offline design: raw documents stay local. Only vector embeddings leave the building. Query rewriting, hybrid BM25 + vector search, and a cross-encoder re-rank sit in front of the generator so relevance is not a hope.",
-      },
-      {
-        heading: "Cheap to keep warm.",
-        body: "Deployed on AWS EC2 with metadata caching, tight chunking, and a small static prompt so latency and compute stay boring, which is what an internal tool should be.",
-      },
-    ],
+    focus: "A staff member’s role determines which passages the system can use to answer a question, even when several departments use the same terminology.",
+    scenario: "Which approval policy applies?",
     steps: [
       {
-        num: "01",
-        title: "Ingest on a schedule",
-        body: "Continuous pipelines chunk and index new documents without rebuilding the world.",
+        title: "Ask in plain English",
+        body: "An operations employee wants to know who can approve an expense. They have no filename or policy number.",
       },
       {
-        num: "02",
-        title: "Retrieve with two keys",
-        body: "BM25 for the words they used. Vectors for the meaning they meant. Then re-rank.",
+        title: "Limit the search",
+        body: "The system restricts retrieval to documents available to that employee’s role.",
       },
       {
-        num: "03",
-        title: "Answer inside the role",
-        body: "Access control is not a UI hint. Retrieval is scoped to what that staff member is allowed to see.",
+        title: "Find the passage",
+        body: "Search combines the employee’s exact words with related terms such as spending authorization.",
+      },
+      {
+        title: "Check the answer",
+        body: "The employee follows the citation to see the approval rule in its original context.",
+      },
+    ],
+    sections: [
+      {
+        heading: "How do permissions shape an answer?",
+        paragraphs: [
+          "I built a retrieval-augmented generation system, or RAG. It searches the organization’s documents first, then gives a language model relevant passages to answer the question. That makes the choice of passages a permissions decision.",
+          "Access rules apply during retrieval. If an HR document matches an operations employee’s question but falls outside their role, its text stays out of the material used to produce the answer. Hiding the citation after generating a response would leave the content exposed.",
+        ],
+      },
+      {
+        heading: "Why use two search methods?",
+        paragraphs: [
+          "An exact policy code is a strong clue. An employee asking about “time off” may also need a document that calls it “annual leave.” BM25 scores matching words, while vector search finds passages with similar meanings. Query rewriting helps bridge differences in phrasing.",
+          "A cross-encoder then reads the question together with each candidate passage and ranks the matches again. This extra pass costs compute, so it runs on the shortlist. The answer includes citations so staff can inspect the selected source.",
+        ],
+      },
+      {
+        heading: "What happens as the archive grows?",
+        paragraphs: [
+          "Scheduled ingestion splits incoming documents into searchable passages and updates the index. The original files stay on site. The system uses numerical representations of passages, called embeddings, for the remote search component on AWS EC2.",
+          "Passage size affects both cost and usefulness. A very short passage can separate a policy from its exceptions. A very long one takes up space in every answer. I tuned the chunks, cached metadata and kept the fixed instructions short to limit repeated work.",
+        ],
       },
     ],
   },
   {
     slug: "autoinsight",
-    num: "04",
+    num: "07",
     eyebrow: "Digitizing workshops",
     title: "AutoInsight",
-    claim: "The workshop, on the record, in the language the floor already speaks.",
-    lede: "AutoInsight digitizes automotive workshops: customers, vehicles, jobs, SLAs, and labor time, including a voice-first path for mechanics who should not be filling forms.",
+    claim: "Mechanics open work orders and update the job board by voice in Urdu and Hinglish.",
+    lede: "AutoInsight lets mechanics open jobs and update a workshop board by voice in Urdu and Hinglish. The same work order gives the service desk a promised completion time and the owner a record of labor across the week.",
     plate: "/images/work/autoinsight.webp",
+    demo: "/videos/autoinsight-demo.mp4",
     href: "/work/autoinsight",
     stack: ["Flutter", ".NET", "OpenAI API", "JSON contracts", "CI/CD"],
-    sections: [
-      {
-        heading: "Paper was the bottleneck.",
-        body: "Customer intake, job cards, and labor time lived in notebooks and group chats. AutoInsight is the operational layer: who is in the bay, what the vehicle needs, whether the SLA is slipping.",
-      },
-      {
-        heading: "Voice first, because the floor is busy.",
-        body: "Interfaces were designed for multilingual mechanics (Urdu / Hinglish) with limited app literacy. Intent routing through iterative prompt design reached 84% accuracy, good enough that the floor would actually use it.",
-      },
-      {
-        heading: "The model never holds the database.",
-        body: "LLM calls sit behind intent-shaped JSON. Privileges stay in the application layer, so a new workshop feature does not mean expanding what the model is allowed to touch.",
-      },
-    ],
+    focus: "15+ active workshops use AutoInsight for 200+ service transactions a month. Voice intent classification reached 84% accuracy.",
+    scenario: "From the service bay to the weekly report",
     steps: [
       {
-        num: "01",
-        title: "Capture the job",
-        body: "Voice or a short form opens a work order against a vehicle and a customer.",
+        title: "Open a job",
+        body: "The service desk links a customer and vehicle to a work order. A mechanic can use voice or a short form.",
       },
       {
-        num: "02",
-        title: "Track the bay",
-        body: "Scheduling, SLA clocks, and labor-time analytics run as the job moves.",
+        title: "Update by voice",
+        body: "A mechanic reports progress in Urdu or Hinglish while working on the vehicle.",
       },
       {
-        num: "03",
-        title: "Read the week",
-        body: "Owners get operational analytics instead of reconstructing the week from chats.",
+        title: "Check the queue",
+        body: "The service desk sees the job’s status and can spot work approaching its promised deadline.",
+      },
+      {
+        title: "Review the week",
+        body: "The owner can compare recorded labor time and job volume across the workshop.",
       },
     ],
-    notes: [
+    sections: [
       {
-        title: "In the wild",
-        body: "Serving 15+ active workshops and 200+ monthly service transactions.",
+        heading: "Why start with the mechanic?",
+        paragraphs: [
+          "Job cards, intake details and labor hours were spread between paper notebooks and group chats. A manager could ask for a weekly report, but someone still had to reconstruct which vehicle each update belonged to.",
+          "I worked across the Flutter mobile app and .NET backend. The main design constraint was how to capture useful information while a mechanic was busy in the bay. Voice and a short form both feed the same work order, so staff can choose the input that suits the task.",
+        ],
+      },
+      {
+        heading: "What did 84% measure?",
+        paragraphs: [
+          "A spoken request can mix Urdu grammar with English workshop terms. I iterated on the prompts that classify the requested action, such as opening a work order or changing its status. Intent classification reached 84% accuracy.",
+          "That figure measures whether the system selected the right kind of action. It says nothing about whether every customer name or vehicle detail was captured correctly. The distinction matters because choosing the right operation is only one part of updating the right record.",
+        ],
+      },
+      {
+        heading: "Who can change a job card?",
+        paragraphs: [
+          "The language model returns structured JSON for the proposed action. Each action has a defined set of fields. The .NET application owns the permissions and the database write, so a voice command goes through the application’s rules.",
+          "The same underlying job record connects scheduling, service deadlines and labor analytics. A mechanic’s update can therefore inform the front desk during the shift and contribute to the owner’s weekly view without a second round of data entry.",
+        ],
       },
     ],
   },

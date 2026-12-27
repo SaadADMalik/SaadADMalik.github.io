@@ -5,10 +5,7 @@ export function Skills() {
     <section className="section skills" id="skills">
       <div className="section-inner">
         <p className="section-tag">Skills</p>
-        <h2>What I work with</h2>
-        <p className="lede">
-          Languages, agents, backends, and the deployment layer that keeps them in production.
-        </p>
+        <h2>Tools I use</h2>
         <div className="skill-grid">
           {skillGroups.map((group) => (
             <article className="skill-card" key={group.name}>
