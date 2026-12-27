@@ -9,7 +9,11 @@ export function Hero() {
         <div className="intro__copy">
           <p className="role"><span/>AI Engineer &nbsp; / &nbsp; {person.years}</p>
           <h1>Saad <em>W.</em></h1>
-          <p className="summary">I build AI agents that research stocks, test software, and help families plan their week.</p>
+          <p className="summary">
+            I’m a builder. I turn messy problems into reliable software.
+            <br />
+            If I ship it, I own it.
+          </p>
           <div className="actions">
             <Link className="cta" to="/#work">Explore work <Arrow angle={90}/></Link>
             <a className="resume" href={person.resume} download="Saad-W-Resume.pdf">
