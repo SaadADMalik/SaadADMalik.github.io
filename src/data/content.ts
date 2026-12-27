@@ -11,7 +11,7 @@ export const person = {
   github: "https://github.com/SaadADMalik",
   linkedin: "https://www.linkedin.com/in/saadwaleedmalik",
   resume: "/resume/Saad_Waleed_Resume.pdf",
-  summary: "I build AI agents and the APIs behind them. In Lahore, I’ve worked on everything from voice tools for mechanics to software that catches bugs in a browser. I like building around tools people already use, especially WhatsApp.",
+  summary: "I’m an AI engineer based in Lahore. I lead an engineering team and take projects from requirements through release. I still write code. On a voice receptionist for clinics, I cut the median reply time from about 2 seconds to 1.3–1.5 seconds when the language model answered.",
 };
 
 export const skillGroups = [
@@ -32,12 +32,26 @@ export const skillGroups = [
       "Pinecone",
       "Qdrant",
       "SentenceTransformers",
-      "Playwright",
+      "A2A",
+      "XGBoost",
+      "PyTorch",
     ],
   },
   {
+    name: "Voice AI",
+    items: ["LiveKit Agents", "WebRTC", "Deepgram", "Cartesia", "Silero VAD"],
+  },
+  {
+    name: "Evaluation & testing",
+    items: ["Golden-set evaluation", "LLM judges", "Regression testing", "Mutation testing", "Playwright", "Latency tracking"],
+  },
+  {
     name: "Backend",
-    items: ["FastAPI", "Flask", ".NET", "REST APIs", "PostgreSQL", "SQLite", "Webhooks"],
+    items: ["FastAPI", "Flask", ".NET", "REST APIs", "Webhooks", "Background workers"],
+  },
+  {
+    name: "Data",
+    items: ["PostgreSQL", "pgvector", "Redis", "SQLite", "SQL Server"],
   },
   {
     name: "Frontend",
@@ -45,7 +59,7 @@ export const skillGroups = [
   },
   {
     name: "Infrastructure",
-    items: ["Docker", "Docker Compose", "GitHub Actions", "AWS", "ECS", "CI/CD"],
+    items: ["Docker", "Docker Compose", "GitHub Actions", "AWS", "ECS Fargate", "CloudWatch", "CI/CD"],
   },
 ];
 
@@ -77,19 +91,22 @@ export const projects: Project[] = [
     num: "01",
     eyebrow: "Multi-agent market research",
     title: "PSX Desk",
-    claim: "AI agents research a stock, argue both sides and check the numbers before you decide on a simulated trade.",
-    lede: "I built PSX Desk, a production-grade multi-agent research system for the Pakistan Stock Exchange. After the market closes, specialist AI agents review your watchlist. Two agents make opposing cases for each stock, and a separate check removes unsupported figures before you see the brief.",
+    claim: "Eight AI agents research a stock, debate both sides and verify the numbers. You decide whether to approve a simulated trade.",
+    lede: "I built PSX Desk, a production-grade multi-agent system for the Pakistan Stock Exchange. Eight AI agents research the stocks on your watchlist, debate the case for and against each one and propose simulated trades. You decide which orders go through.",
     plate: "/images/work/psx-desk.webp",
     demo: "/videos/psx-desk-demo.mp4",
     href: "/work/psx-desk",
     stack: [
       "Python",
       "LangGraph",
+      "FastAPI",
+      "A2A",
+      "MCP",
       "PostgreSQL",
       "Next.js",
       "TypeScript"
     ],
-    focus: "You can trace a number to its source, challenge the argument in chat and compare a simulated portfolio with the KSE-100 index.",
+    focus: "I cut the load time of one slow page from 6–9 seconds to about 0.1 seconds. The build runs 225 Python tests alongside browser and security checks.",
     scenario: "Would you buy after a price jump?",
     steps: [
       {
@@ -120,7 +137,7 @@ export const projects: Project[] = [
       {
         heading: "What happens to an unsupported number?",
         paragraphs: [
-          "Suppose a company reports higher earnings and an analyst writes that earnings rose 18%. The direction could be right while the percentage is wrong. A separate verification step looks up each figure in the draft using the underlying references. It removes claims it cannot substantiate before the brief reaches the reader.",
+          "Suppose the brief says earnings rose 18%. The direction might be right and the percentage wrong. A verifier checks the figure against the cited evidence and rejects it if the two disagree. The application calculates scores and applies the decision rules in code.",
           "This gives the system two distinct checks. The opposing arguments test the interpretation. The evidence check tests the numbers. Both analysts could repeat the same incorrect percentage, so agreement alone would be a weak test.",
         ],
       },
@@ -129,6 +146,13 @@ export const projects: Project[] = [
         paragraphs: [
           "The Next.js interface puts the brief and advisor conversation in the same research flow. A reader can narrow a broad question about a stock to a specific disclosure, then check the answer against exchange, regulator or company material.",
           "For example, a reader might ask whether a rise in profit came from recurring operations or a one-off gain. That question changes how much weight to put on the earnings argument, even if the original percentage is accurate.",
+        ],
+      },
+      {
+        heading: "How does a run recover after a failure?",
+        paragraphs: [
+          "An overnight research run can stop halfway through a watchlist. I saved progress in PostgreSQL so the workflow can resume from a checkpoint. There’s a second problem if a step finishes just before the worker stops. A retry could repeat an action that already succeeded.",
+          "I gave repeatable operations a unique identifier, called an idempotency key, so the system can recognize a retry. Signed service tokens identify the caller. Each audit entry links to the previous one, which makes changes to the recorded sequence detectable.",
         ],
       },
       {
@@ -205,7 +229,7 @@ export const projects: Project[] = [
     num: "03",
     eyebrow: "AI operations",
     title: "Rift AI",
-    claim: "Send a WhatsApp message to triage email, schedule a meeting or check a number.",
+    claim: "Rift handles email and meetings over WhatsApp. Summarizing long threads helped it complete 87 of 100 test tasks, up from 78.",
     lede: "Rift AI gives small-business owners one WhatsApp number for email, calendars and operational questions. An owner can pick an urgent thread, draft a reply and approve a meeting while the company’s accounts stay in its own workspace.",
     plate: "/images/work/rift.webp",
     demo: "/videos/rift-demo.mp4",
@@ -219,7 +243,7 @@ export const projects: Project[] = [
       "Calendar",
       "Node.js",
     ],
-    focus: "Several companies can use the same WhatsApp number. Each has its own agent, credentials, files and connected tools.",
+    focus: "In a 100-query evaluation, Rift completed 87 tasks after I added summaries for long emails, up from 78 in the original run.",
     scenario: "Can you reschedule that client call?",
     steps: [
       {
@@ -252,6 +276,13 @@ export const projects: Project[] = [
         paragraphs: [
           "An owner might send five requests before breakfast and go quiet for the rest of the day. Keeping a full agent running for every idle company would tie up compute between requests.",
           "The router starts the relevant container on demand. When the agent goes idle, its process stops and its workspace persists on disk. The tradeoff is a startup delay on the next message in exchange for releasing idle compute.",
+        ],
+      },
+      {
+        heading: "Did summarizing long emails help?",
+        paragraphs: [
+          "A long email chain can bury a short request. I changed how Rift handles these threads by summarizing the email before the agent works on the task. I measured whether the agent completed the request across a set of 100 queries.",
+          "Successful completions rose from 78 to 87. That is nine more completed tasks on this evaluation set. I also set up end-to-end tests, evaluations and secret scanning on pull requests, with CloudWatch monitoring after deployment.",
         ],
       },
       {
@@ -377,7 +408,7 @@ export const projects: Project[] = [
         heading: "When is a failed action a bug?",
         paragraphs: [
           "A form that stays on screen could be broken, or the agent might have skipped a required field. A LangGraph agent uses page context and its action history to choose the next Playwright interaction. It can flag a possible defect as it goes.",
-          "A separate validator checks the candidate against the screenshot and the browser’s underlying page structure. That separation gives the reviewer evidence for the observed behavior and a sequence of actions to repeat. A product owner still decides whether an unusual flow makes sense for a customer.",
+          "A second AI agent, the Critic, checks the first agent’s report against the screenshot and the browser’s underlying page structure before filing it. That separation gives the reviewer evidence for the observed behavior and a sequence of actions to repeat. A product owner still decides whether an unusual flow makes sense for a customer.",
         ],
       },
       {
@@ -449,7 +480,7 @@ export const projects: Project[] = [
     num: "07",
     eyebrow: "Digitizing workshops",
     title: "AutoInsight",
-    claim: "Mechanics open work orders and update the job board by voice in Urdu and Hinglish.",
+    claim: "Mechanics update jobs by voice in Urdu and Hinglish. Across 15+ workshops, the app handles 200+ service transactions a month.",
     lede: "AutoInsight lets mechanics open jobs and update a workshop board by voice in Urdu and Hinglish. The same work order gives the service desk a promised completion time and the owner a record of labor across the week.",
     plate: "/images/work/autoinsight.webp",
     demo: "/videos/autoinsight-demo.mp4",
@@ -503,13 +534,13 @@ export const projects: Project[] = [
 
 export const experience = [
   {
-    role: "AI Engineer & Acting Project Manager",
+    role: "Agentic AI Engineer",
     org: "Evaa Pvt Ltd",
     dates: "May 2026 to Present",
     points: [
-      "Led the AI engineering team while handling project management: planning, requirements, technical decisions, and release coordination with stakeholders.",
-      "Built Rift AI, a WhatsApp chief of operational staff for SMB/SME CEOs on a shared number, routed into isolated per-tenant OpenClaw agents.",
-      "Built Peak QA, an agentic QA platform that crawls a site, runs tests, and files screenshot-backed bugs into Slack and Linear.",
+      "Autosmart Tech engaged me for this role in parallel with my work on workshop software.",
+      "I lead the AI engineering team and manage delivery. I gather requirements, plan work, review code and coordinate releases with stakeholders.",
+      "I built Rift AI and Peak QA. I used PostgreSQL checkpoints and worker health checks so long-running jobs can resume after a failure.",
     ],
   },
   {
@@ -517,20 +548,60 @@ export const experience = [
     org: "Autosmart Tech",
     dates: "July 2025 to Present",
     points: [
-      "Full-stack mobile and backend for automotive workshop automation: customers, vehicles, jobs, SLAs, and operational analytics.",
-      "Voice-first interfaces for Urdu/Hinglish mechanics with limited app literacy; 84% intent accuracy through iterative prompt design.",
-      "Flutter, .NET, and OpenAI APIs in production across 15+ workshops and 200+ monthly service transactions.",
+      "I built the AI and .NET services behind a Flutter app that handles 200+ service transactions a month across 15+ workshops.",
+      "I refined the prompts for mechanics’ voice commands in Urdu and Hinglish. Intent classification reached 84% accuracy.",
+      "I shipped job tracking, service-level monitoring and labor-time reports, and set up code review and automated checks for mobile releases.",
     ],
   },
   {
     role: "AI / ML Engineer",
     org: "Optivex Solutions",
-    dates: "February 2024 to July 2025",
+    dates: "February 2023 to July 2025",
     points: [
-      "Built a casino knowledge-base RAG system with role-based access over a growing internal corpus.",
-      "Hybrid offline architecture: documents stay local, only embeddings leave, deployed on AWS EC2 with caching and precise chunking.",
-      "Staff-facing natural-language querying across departments without expanding what the model is allowed to touch.",
+      "I built a role-based search system for a casino’s internal documents. It used Pinecone for retrieval and kept sensitive text on site.",
+      "I deployed the system on AWS EC2 and added caching to reduce response times and compute costs.",
+      "I built an XGBoost model to estimate the risk of hospital readmission within 30 days and delivered it through a Flask API and a Dash dashboard.",
     ],
+  },
+];
+
+export const additionalProjects = [
+  {
+    name: "VoicingReceptions",
+    category: "Voice AI",
+    description: "Patients call from a browser and confirm a clinic visit by voice or tap. I split listening, reasoning and speech into separate stages so the system can check a reply against the booking database before saying it aloud.",
+    result: "Median reply time when the language model answered fell from about 2 seconds to 1.3–1.5 seconds. I checked the system with 248 agent tests, 136 API tests and 15 scenarios using a live model.",
+    detail: "I used PostgreSQL access policies to keep clinics separate. The agent can only confirm a visit once the database records it. Request keys and database constraints guard against duplicate bookings.",
+    tools: ["LiveKit Agents", "WebRTC", "Deepgram", "FastAPI", "PostgreSQL", "AWS ECS Fargate"],
+  },
+  {
+    name: "TrainerSource",
+    category: "Partner commerce",
+    description: "Trainers give clients a code that unlocks a private storefront. I connected BigCommerce orders to a partner portal so trainers can track what they earn on first purchases and repeat orders.",
+    result: "An order notification creates the commission record. The portal uses each person’s role to decide which records they can see.",
+    detail: "I connected the portal to Telegram so partners can ask product questions in chat. The assistant can look up details in the product knowledge base before replying.",
+    tools: ["Next.js", "Supabase", "BigCommerce", "Telegram Mini Apps", "Gemini"],
+  },
+];
+
+export const contributions = [
+  {
+    repo: "AG2 (AutoGen)",
+    logo: "/images/ag2ai.png",
+    url: "https://github.com/ag2ai/ag2/pull/3870",
+    body: "I added a Supabase storage extension so agents can recover conversations and shared knowledge after a restart. I tested concurrent writes and kept each tenant’s data separate with PostgreSQL access rules.",
+  },
+  {
+    repo: "Promptfoo",
+    logo: "/images/promptfoo.png",
+    url: "https://github.com/promptfoo/promptfoo/pull/13320",
+    body: "When a grader can’t score an answer, counting it as a failure distorts the result. I added a way for JavaScript, Python and Ruby graders to skip those cases and carried that distinction through to the dashboard and exports.",
+  },
+  {
+    repo: "OpenClaw",
+    logo: "/images/openclaw-icon.png",
+    url: "https://github.com/openclaw/openclaw/pull/223103",
+    body: "I updated the scheduler to handle leading zeros consistently so jobs could start at different times. I tested 36 timing combinations and checked the schedule after restarting the gateway.",
   },
 ];
 
@@ -568,6 +639,6 @@ export const certifications = [
 ];
 
 export const education = {
-  title: "ADP in Artificial Intelligence",
-  org: "Superior University",
+  title: "BS Software Engineering",
+  org: "Virtual University of Pakistan",
 };

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { certifications, education, experience, person } from "../data/content";
 
 export function AboutPage() {
@@ -6,13 +7,12 @@ export function AboutPage() {
       <div className="page-hero">
         <div>
           <p className="section-tag">About</p>
-          <h1>
-            {person.years} building AI
-            <br />
-            that operators will actually use.
-          </h1>
+          <h1>From the first prototype to production.</h1>
         </div>
-        <p className="lede">{person.summary}</p>
+        <div>
+          <p className="lede">{person.summary}</p>
+          <Link className="text-link" to="/work#more-work">See the voice receptionist ↓</Link>
+        </div>
       </div>
 
       <section className="section">

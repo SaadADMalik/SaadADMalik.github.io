@@ -174,7 +174,17 @@ h3 { font-size: clamp(25px, 2vw, 38px); letter-spacing: -.045em; line-height: 1.
 .demo-preview:active .play { transform: scale(.96) }
 
 .skills { background: var(--sand); border-radius: 0 0 4vw 4vw }
-.skill-grid, .certs, .exp { margin-top: 54px }
+.skill-grid, .certs, .exp, .contributions { margin-top: 54px }
+.contribution-link { display: inline-flex; align-items: center; gap: 16px; font-size: clamp(22px, 1.85vw, 34px) }
+.contribution-link img { border-radius: 10px; object-fit: contain }
+.contribution-link:hover { color: var(--accent) }
+.contributions .skill-card { align-items: center }
+.skill-card .lede:first-child, .skill-card > .lede { margin-top: 0 }
+.page-hero .text-link { margin-top: 20px }
+#more-work .stack-pills { margin-top: 24px }
+#more-work { padding-bottom: 0 }
+#more-work h2 { margin-bottom: 36px }
+#more-work h3 { overflow-wrap: anywhere }
 .skill-card, .exp article, .cert {
   display: grid;
   grid-template-columns: 31% 1fr;
@@ -450,7 +460,7 @@ h3 { font-size: clamp(25px, 2vw, 38px); letter-spacing: -.045em; line-height: 1.
   .footer__top > :first-child { margin-bottom: 16px }
   .footer__copy { margin-top: 50px }
   .col-title { margin-bottom: 16px }
-  .skill-grid, .certs, .exp { margin-top: 30px }
+  .skill-grid, .certs, .exp, .contributions { margin-top: 30px }
   .skill-card li, .stack-pills li { font-size: 14px; padding: 5px 11px }
   .project .lede { margin-top: 14px }
   .skills, .footer { border-radius: 22px }
